@@ -24,3 +24,5 @@ docker compose down              # stop
 | `/tasks/<id>/delete` (POST) | delete |
 | `/about` | about page |
 | `/health` | JSON health check incl. DB connectivity |
+
+_Pipeline email notification verified with Gmail SMTP._
