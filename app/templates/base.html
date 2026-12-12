@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}TaskBoard{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <a class="brand" id="nav-brand" href="{{ url_for('index') }}">TaskBoard</a>
+    <a id="nav-home" href="{{ url_for('index') }}">Tasks</a>
+    <a id="nav-about" href="{{ url_for('about') }}">About</a>
+  </nav>
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash flash-{{ category }}" role="alert">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer" id="footer">TaskBoard &middot; Flask + PostgreSQL &middot; CSC418 Assignment 3</footer>
+</body>
+</html>

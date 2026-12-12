@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}TaskBoard - About{% endblock %}
+{% block content %}
+<h1 id="page-heading">About TaskBoard</h1>
+<section class="card" id="about-text">
+  <p>TaskBoard is a minimal task manager built with Flask and stored in a PostgreSQL database.</p>
+  <p>It is deployed with Docker Compose by a Jenkins pipeline and verified by Selenium tests running in headless Chrome.</p>
+</section>
+{% endblock %}
